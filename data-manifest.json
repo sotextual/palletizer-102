@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "source_commit": "ac6712909011c5053374cabe6e76ce271cb72977",
+  "files": [
+    {
+      "path": "tests/results.csv",
+      "format": "csv",
+      "role": "Recorded stand-in-cell test outcomes",
+      "bytes": 4020,
+      "sha256": "5fb855748c0615962fabb45f3b2234593f2e1f06c02a05a67f18b306abed7e11",
+      "records": 150
+    }
+  ]
+}
