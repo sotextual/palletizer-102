@@ -4,7 +4,7 @@ The stand-in moves the gripper exactly where it is told. So this tests the modul
 logic (slots, order, clearance, recovery), NOT real grasping or arm motion.
 Usage, from the repo root: python tests/run_50.py .
 """
-import asyncio, csv, logging, pathlib, random, sys
+import asyncio, csv, logging, pathlib, random, sys, tempfile
 sys.path.insert(0, str(pathlib.Path(sys.argv[1]) / "src"))
 from models import palletizer as P
 logging.disable(logging.CRITICAL)
@@ -91,8 +91,11 @@ async def main():
         print(f"{name}: full pallets {sum(r['correct']==8 and not r['error'] for r in rs)}/{RUNS}, boxes correct "
               f"{sum(r['correct'] for r in rs)}/{RUNS*8}, collisions {sum(r['collisions'] for r in rs)}, "
               f"runs with a dropped call {sum(r['dropped_calls']>0 for r in rs)}, stopped with error {sum(bool(r['error']) for r in rs)}")
-    with open(here / "results.csv", "w", newline="") as f:
+    # Preserve the frozen results.csv and all prior simulation evidence.
+    with tempfile.NamedTemporaryFile(mode="w", newline="", encoding="utf-8", dir=here,
+                                     prefix="results-", suffix=".csv", delete=False) as f:
         w = csv.DictWriter(f, rows[0]); w.writeheader(); w.writerows(rows)
+    print(f"Trial results: {f.name}")
     cell = Cell(random.Random(0), 0); m = build(cell)
     try: print("autopack 9:", await asyncio.wait_for(m.do_command({"command": "autopack", "max_boxes_to_pack": 9}), 5))
     except asyncio.TimeoutError: print(f"autopack 9: STUCK after {len(cell.down)} boxes (stopped after 5 s)")

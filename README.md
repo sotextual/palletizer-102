@@ -32,7 +32,7 @@ python -m pip install -r requirements.txt
 python tests/run_50.py .
 ```
 
-The harness runs 50 deterministic seeds in each condition, then a separate nine-box autopack check. It writes `tests/results.csv`; run from a clean scratch checkout if you want to preserve the committed results file unchanged. The module's Viam packaging scripts are `setup.sh` and `build.sh`.
+The harness runs 50 deterministic seeds in each condition, then a separate nine-box autopack check. Each run prints the path to a fresh `tests/results-<unique>.csv`. Earlier runs and the committed `tests/results.csv` stay intact. Run `python -m unittest discover -s tests -v` to check this behavior in a temporary directory. The module's Viam packaging scripts are `setup.sh` and `build.sh`.
 
 ## Recorded test results
 
